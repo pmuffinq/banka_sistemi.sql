@@ -14,30 +14,12 @@ Bu proje, SQL kullanılarak sıfırdan inşa edilmiş, kendi güvenlik kurallar�
 
 ### 1. Veritabanı Kayıtları (Hesaplar Tablosu)
 Aşağıdaki görselde, sisteme kayıtlı müşterilerin hesap numaraları ve mevcut bakiyeleri listelenmektedir:
-![Hesaplar Tablosu](Ekran%20görüntüsü%202026-07-31%20152456.png)
+![Hesaplar Tablosu]<img width="897" height="121" alt="Ekran görüntüsü 2026-07-31 152456" src="https://github.com/user-attachments/assets/8536a7ee-6f34-4e6c-82a1-35b3f1169e43" />
+
+
 
 ### 2. Güvenlik Duvarı Testi (Yetersiz Bakiye Hatası)
 500 TL bakiyesi olan 1 numaralı hesabın, 1000 TL'lik bir transfer yapmaya çalışması sonucunda tetikleyicinin (Trigger) işlemi durdurup hata verdiği an:
-![Güvenlik Hatası](Ekran%20görüntüsü%202026-07-31%20152537.png)
+![Güvenlik Hatası]<img width="372" height="77" alt="Ekran görüntüsü 2026-07-31 152537" src="https://github.com/user-attachments/assets/6f88fb78-97d0-4de7-aedb-0aef4da8f3e1" />
 
----
 
-## Kullanılan SQL Kodları (SQLite)
-
-Projeyi kendi ortamınızda test etmek için aşağıdaki kod bloklarını sırasıyla çalıştırabilirsiniz.
-
-### Tabloların Oluşturulması
-```sql
-CREATE TABLE HESAPLAR (
-    HESAP_ID INTEGER PRIMARY KEY,
-    MUSTERI_ID INTEGER,
-    HESAP_NO VARCHAR UNIQUE,
-    BAKIYE INTEGER
-);
-
-CREATE TABLE TRANSFER_GECMISI (
-    TRANSFER_ID INTEGER PRIMARY KEY,
-    GONDEREN_HESAP_ID INTEGER,
-    ALICI_HESAP_ID INTEGER,
-    TUTAR INTEGER
-);
